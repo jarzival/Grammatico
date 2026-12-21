@@ -47,6 +47,24 @@ function speichereRunde(themaId, prozent) {
   try { localStorage.setItem(SPEICHER_KEY, JSON.stringify(f)); } catch { /* Speicher voll oder gesperrt */ }
 }
 
+// Regel-Tabelle; optional mit markierter Zelle [zeile, spalte] oder ganzer Spalte
+function tabelleHtml(tab, zelle = null, spalte = null) {
+  const hl = (r, c) => (zelle && zelle[0] === r && zelle[1] === c) || (spalte === c && c > 0);
+  return `<div class="table-wrap"><table>
+    <thead><tr>${tab.kopf.map((h, c) => `<th class="${spalte === c && c > 0 ? "hl-head" : ""}">${esc(h)}</th>`).join("")}</tr></thead>
+    <tbody>${tab.zeilen.map((z, r) => `<tr class="${zelle && zelle[0] === r ? "hl-row" : ""}">${z.map((c, i) => `<td class="${hl(r, i) ? "hl" : ""}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>
+  </table></div>`;
+}
+
+// Bei falscher Antwort: Tabelle aus der Regel mit der richtigen Stelle markiert
+function zeigeInTabelle(r, a) {
+  const tab = r.thema.tabelle;
+  if (!tab || (!a.zelle && a.spalte == null)) return;
+  app.querySelector("#fb").insertAdjacentHTML("beforeend",
+    `<div class="section-title">So steht es in der Regel</div>
+     <div class="rule">${tabelleHtml(tab, a.zelle, a.spalte)}</div>`);
+}
+
 // ---------- Seiten ----------
 function zeigeStart() {
   const f = ladeFortschritt();
@@ -77,10 +95,7 @@ function zeigeThema(t) {
     <div class="section-title">Regel</div>
     <div class="rule">
       ${t.regel.map(r => `<p>${md(r)}</p>`).join("")}
-      ${tab ? `<div class="table-wrap"><table>
-        <thead><tr>${tab.kopf.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead>
-        <tbody>${tab.zeilen.map(z => `<tr>${z.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>
-      </table></div>` : ""}
+      ${tab ? tabelleHtml(tab) : ""}
     </div>
     <a class="btn" href="#/ueben/${t.id}">Üben (${Math.min(RUNDE_MAX, t.uebungen.length)} Aufgaben)</a>
   `;
@@ -171,6 +186,7 @@ function renderAuswahl(r, a, kopf) {
     if (!korrekt) b.classList.add("bad");
     bewerte(r, a, korrekt);
     app.querySelector("#fb").innerHTML = feedbackHtml(korrekt ? "ok" : "falsch", null, a.erklaerung);
+    if (!korrekt) zeigeInTabelle(r, a);
     weiterKnopf(r);
   }));
 }
@@ -220,6 +236,7 @@ function renderLuecke(r, a, kopf) {
     // bei mehreren richtigen Antworten die zeigen, die zur Eingabe passt (z. B. andato/andata)
     const passend = a.antworten.find(x => ohneAkzent(norm(x)) === ohneAkzent(norm(input.value))) || a.antworten[0];
     app.querySelector("#fb").innerHTML = feedbackHtml(status, passend, a.erklaerung);
+    if (status === "falsch") zeigeInTabelle(r, a);
     weiterKnopf(r);
   });
 }
@@ -261,6 +278,7 @@ function renderKonjugation(r, a, kopf) {
     bewerte(r, a, status !== "falsch");
     app.querySelector("#fb").innerHTML = feedbackHtml(status, null,
       fehler ? `${fehler} von 6 Formen falsch – die richtigen stehen hinter dem Pfeil.` : a.erklaerung);
+    if (status === "falsch") zeigeInTabelle(r, a);
     weiterKnopf(r);
   });
 }

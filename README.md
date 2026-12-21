@@ -45,6 +45,7 @@ Alles steht in `data/themen.json`. Ein Thema hat `id`, `titel`, `untertitel`, `r
 - `richtig` zählt ab 0 (erste Option = 0).
 - Bei `luecke` können mehrere Antworten richtig sein (`["sono andato", "sono andata"]`).
 - `hinweis` und `erklaerung` sind optional.
+- Optional `"zelle": [zeile, spalte]` oder `"spalte": n`: Bei einer falschen Antwort wird die Regel-Tabelle angezeigt und diese Stelle grün markiert. Gezählt wird ab 0, die erste Spalte (Beschriftung) ist 0, die erste Tabellenzeile unter der Überschrift auch 0.
 - Groß-/Kleinschreibung und Leerzeichen sind egal. Fehlt nur ein Akzent („e“ statt „è“), zählt die Antwort voll als richtig und die richtige Schreibweise wird angezeigt. Strenger geht es mit `AKZENTE_STRENG = true` oben in `app.js`.
 
 Achtung bei JSON: Kommas zwischen Einträgen, keins nach dem letzten. Wenn die App nach einer Änderung nur „Die Inhalte konnten nicht geladen werden“ zeigt, ist meist ein Komma schuld.

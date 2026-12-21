@@ -5,7 +5,7 @@
 // hochzählen, z. B. "v2" → "v3". Sonst zeigt das Handy weiter die alte Version.
 // =========================================================
 
-const VERSION = "v2";
+const VERSION = "v3";
 const CACHE = `grammatico-${VERSION}`;
 
 // Alle Dateien, die offline verfügbar sein sollen.
