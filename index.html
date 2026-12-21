@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Grammatico</title>
+  <meta name="description" content="Italienische Grammatik üben – auch offline.">
+
+  <!-- PWA: Name, Icon, Farben -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b1917" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+
+  <!-- iPhone: Vollbild + Icon auf dem Home-Bildschirm -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Grammatico">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="back" id="back" aria-label="Zurück" hidden>‹</button>
+    <h1 class="brand"><a href="#/">Grammatico</a></h1>
+    <span class="offline-badge" id="offline" hidden>offline</span>
+  </header>
+
+  <main id="app" class="app" aria-live="polite">
+    <p class="muted">Lädt …</p>
+  </main>
+
+  <!-- Erscheint, wenn eine neue Version bereitliegt -->
+  <div class="update" id="update" hidden>
+    <span>Neue Version verfügbar</span>
+    <button id="update-btn">Neu laden</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+{
+  "themen": [
+    {
+      "id": "artikel",
+      "titel": "Bestimmte Artikel",
+      "untertitel": "il, lo, l', la, i, gli, le",
+      "regel": [
+        "Der Artikel hängt vom **Geschlecht** und vom **Anfangslaut** des Wortes ab.",
+        "**Maskulin Singular:** *il* vor Konsonant (*il libro*), *lo* vor s + Konsonant, z, gn, ps, x, y (*lo studente, lo zaino*), *l'* vor Vokal (*l'amico*).",
+        "**Maskulin Plural:** *i* statt *il* (*i libri*), *gli* statt *lo* und *l'* (*gli studenti, gli amici*).",
+        "**Feminin:** *la* vor Konsonant (*la casa*), *l'* vor Vokal (*l'isola*). Plural immer *le* (*le case, le isole*)."
+      ],
+      "tabelle": {
+        "kopf": ["", "Singular", "Plural"],
+        "zeilen": [
+          ["m. vor Konsonant", "il", "i"],
+          ["m. vor s+Kons., z, gn, ps", "lo", "gli"],
+          ["m. vor Vokal", "l'", "gli"],
+          ["f. vor Konsonant", "la", "le"],
+          ["f. vor Vokal", "l'", "le"]
+        ]
+      },
+      "uebungen": [
+        { "typ": "auswahl", "frage": "___ libro", "optionen": ["il", "lo", "l'", "la"], "richtig": 0 },
+        { "typ": "auswahl", "frage": "___ studente", "optionen": ["il", "lo", "l'", "gli"], "richtig": 1, "erklaerung": "s + Konsonant → lo" },
+        { "typ": "auswahl", "frage": "___ amico", "optionen": ["il", "lo", "l'", "la"], "richtig": 2, "erklaerung": "Vokal am Anfang → l'" },
+        { "typ": "auswahl", "frage": "___ zaino", "optionen": ["il", "lo", "l'", "la"], "richtig": 1, "erklaerung": "z am Anfang → lo" },
+        { "typ": "auswahl", "frage": "___ casa", "optionen": ["il", "lo", "la", "le"], "richtig": 2 },
+        { "typ": "auswahl", "frage": "___ isola", "optionen": ["il", "la", "l'", "le"], "richtig": 2, "erklaerung": "Feminin vor Vokal → l'" },
+        { "typ": "auswahl", "frage": "___ libri", "optionen": ["i", "gli", "le", "il"], "richtig": 0 },
+        { "typ": "auswahl", "frage": "___ studenti", "optionen": ["i", "gli", "le", "lo"], "richtig": 1, "erklaerung": "lo wird im Plural zu gli" },
+        { "typ": "auswahl", "frage": "___ amici", "optionen": ["i", "gli", "le", "l'"], "richtig": 1, "erklaerung": "l' (maskulin) wird im Plural zu gli" },
+        { "typ": "auswahl", "frage": "___ amiche", "optionen": ["i", "gli", "le", "l'"], "richtig": 2, "erklaerung": "Feminin Plural ist immer le" },
+        { "typ": "auswahl", "frage": "___ psicologo", "optionen": ["il", "lo", "l'", "gli"], "richtig": 1, "erklaerung": "ps am Anfang → lo" },
+        { "typ": "auswahl", "frage": "___ gnocchi", "optionen": ["i", "gli", "le", "lo"], "richtig": 1, "erklaerung": "gn am Anfang → gli" },
+        { "typ": "luecke", "satz": "___ zii", "antworten": ["gli"], "erklaerung": "lo zio → gli zii" },
+        { "typ": "luecke", "satz": "___ porte", "antworten": ["le"] },
+        { "typ": "luecke", "satz": "___ albero", "antworten": ["l'", "l’"], "erklaerung": "Maskulin vor Vokal → l'" }
+      ]
+    },
+    {
+      "id": "presente",
+      "titel": "Presente",
+      "untertitel": "Regelmäßige Verben auf -are, -ere, -ire",
+      "regel": [
+        "Man nimmt den **Stamm** (Infinitiv ohne -are/-ere/-ire) und hängt die Endung an.",
+        "Viele Verben auf -ire schieben **-isc-** ein (außer bei noi und voi): *capire → capisco, capisci, capisce, capiamo, capite, capiscono*.",
+        "Verben auf **-iare** haben bei tu nur ein i: *mangiare → tu mangi*.",
+        "Verben auf **-care/-gare** bekommen ein h vor i, damit der Laut hart bleibt: *cercare → tu cerchi, noi cerchiamo*."
+      ],
+      "tabelle": {
+        "kopf": ["", "-are", "-ere", "-ire", "-ire (-isc-)"],
+        "zeilen": [
+          ["io", "-o", "-o", "-o", "-isco"],
+          ["tu", "-i", "-i", "-i", "-isci"],
+          ["lui/lei", "-a", "-e", "-e", "-isce"],
+          ["noi", "-iamo", "-iamo", "-iamo", "-iamo"],
+          ["voi", "-ate", "-ete", "-ite", "-ite"],
+          ["loro", "-ano", "-ono", "-ono", "-iscono"]
+        ]
+      },
+      "uebungen": [
+        { "typ": "konjugation", "verb": "parlare", "zeit": "Presente", "formen": ["parlo", "parli", "parla", "parliamo", "parlate", "parlano"] },
+        { "typ": "konjugation", "verb": "scrivere", "zeit": "Presente", "formen": ["scrivo", "scrivi", "scrive", "scriviamo", "scrivete", "scrivono"] },
+        { "typ": "konjugation", "verb": "dormire", "zeit": "Presente", "formen": ["dormo", "dormi", "dorme", "dormiamo", "dormite", "dormono"] },
+        { "typ": "konjugation", "verb": "capire", "zeit": "Presente", "formen": ["capisco", "capisci", "capisce", "capiamo", "capite", "capiscono"] },
+        { "typ": "luecke", "satz": "Noi ___ a Stoccarda.", "hinweis": "abitare", "antworten": ["abitiamo"] },
+        { "typ": "luecke", "satz": "Tu ___ il treno?", "hinweis": "prendere", "antworten": ["prendi"] },
+        { "typ": "luecke", "satz": "Loro ___ domani.", "hinweis": "partire", "antworten": ["partono"] },
+        { "typ": "luecke", "satz": "Lei ___ il lavoro alle sei.", "hinweis": "finire", "antworten": ["finisce"], "erklaerung": "finire gehört zu den -isc-Verben" },
+        { "typ": "luecke", "satz": "Voi ___ la pizza?", "hinweis": "mangiare", "antworten": ["mangiate"] },
+        { "typ": "luecke", "satz": "Io ___ un libro.", "hinweis": "leggere", "antworten": ["leggo"] },
+        { "typ": "luecke", "satz": "Tu ___ troppo.", "hinweis": "mangiare", "antworten": ["mangi"], "erklaerung": "-iare: bei tu nur ein i" },
+        { "typ": "luecke", "satz": "Tu ___ le chiavi?", "hinweis": "cercare", "antworten": ["cerchi"], "erklaerung": "-care: h vor i" },
+        { "typ": "auswahl", "frage": "Noi ___ (pagare) il conto.", "optionen": ["pagamo", "paghiamo", "pagiamo", "paghamo"], "richtig": 1, "erklaerung": "-gare: h vor i, damit das g hart bleibt" }
+      ]
+    },
+    {
+      "id": "passato-prossimo",
+      "titel": "Passato prossimo",
+      "untertitel": "avere oder essere + Partizip",
+      "regel": [
+        "Gebildet aus **avere** oder **essere** im Presente + **Partizip Perfekt**.",
+        "Regelmäßiges Partizip: **-are → -ato**, **-ere → -uto**, **-ire → -ito** (*parlato, venduto, dormito*).",
+        "**essere** steht bei den meisten Verben der Bewegung oder Zustandsänderung (*andare, venire, partire, arrivare, uscire, restare, nascere*), bei *essere* und *stare* selbst und bei reflexiven Verben.",
+        "Mit **essere** richtet sich das Partizip nach dem Subjekt: *Marco è andato, Maria è andata, loro sono andati / andate*.",
+        "Häufige unregelmäßige Partizipien: *fare → fatto, dire → detto, scrivere → scritto, leggere → letto, prendere → preso, vedere → visto, aprire → aperto, mettere → messo, venire → venuto, essere/stare → stato*."
+      ],
+      "tabelle": {
+        "kopf": ["", "avere", "essere"],
+        "zeilen": [
+          ["io", "ho", "sono"],
+          ["tu", "hai", "sei"],
+          ["lui/lei", "ha", "è"],
+          ["noi", "abbiamo", "siamo"],
+          ["voi", "avete", "siete"],
+          ["loro", "hanno", "sono"]
+        ]
+      },
+      "uebungen": [
+        { "typ": "luecke", "satz": "Ieri (io) ___ al cinema.", "hinweis": "andare", "antworten": ["sono andato", "sono andata"], "erklaerung": "andare → essere; Endung je nach Geschlecht" },
+        { "typ": "luecke", "satz": "Maria ___ a Roma.", "hinweis": "arrivare", "antworten": ["è arrivata"], "erklaerung": "essere → Partizip angeglichen: arrivata" },
+        { "typ": "luecke", "satz": "Noi ___ una pizza.", "hinweis": "mangiare", "antworten": ["abbiamo mangiato"] },
+        { "typ": "luecke", "satz": "Ho ___ una lettera.", "hinweis": "scrivere", "antworten": ["scritto"] },
+        { "typ": "luecke", "satz": "Loro ___ il treno.", "hinweis": "prendere", "antworten": ["hanno preso"] },
+        { "typ": "luecke", "satz": "Hai ___ il film?", "hinweis": "vedere", "antworten": ["visto", "veduto"] },
+        { "typ": "luecke", "satz": "Le ragazze ___ tardi.", "hinweis": "uscire", "antworten": ["sono uscite"], "erklaerung": "essere, feminin Plural → uscite" },
+        { "typ": "luecke", "satz": "Che cosa ___ ieri sera?", "hinweis": "tu, fare", "antworten": ["hai fatto"] },
+        { "typ": "auswahl", "frage": "Welches Hilfsverb hat *dormire*?", "optionen": ["avere", "essere"], "richtig": 0 },
+        { "typ": "auswahl", "frage": "Welches Hilfsverb hat *partire*?", "optionen": ["avere", "essere"], "richtig": 1 },
+        { "typ": "auswahl", "frage": "Luca ___ a casa tutto il giorno.", "optionen": ["ha restato", "è restato", "è restata", "ha restata"], "richtig": 1, "erklaerung": "restare → essere, Luca ist maskulin" },
+        { "typ": "auswahl", "frage": "Partizip von *aprire*?", "optionen": ["aprito", "aperto", "apruto", "aprato"], "richtig": 1 },
+        { "typ": "auswahl", "frage": "Partizip von *mettere*?", "optionen": ["metuto", "mettito", "messo", "messto"], "richtig": 2 }
+      ]
+    }
+  ]
+}

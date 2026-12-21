@@ -1,0 +1,146 @@
+/* =========================================================
+   Farben & Schriften – hier zentral anpassen
+   ========================================================= */
+:root {
+  --bg: #f6f1e7;          /* Papier */
+  --fg: #22201c;
+  --muted: #7a7368;
+  --card: #fffdf8;
+  --border: #e4dccc;
+  --accent: #c4552d;      /* Terracotta */
+  --accent-fg: #ffffff;
+  --ok: #2f7d4f;          /* Basilikum */
+  --ok-bg: #e3f1e6;
+  --bad: #b3261e;
+  --bad-bg: #fbe4e1;
+  --warn-bg: #fff3d6;
+  --radius: 14px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1917; --fg: #f1ece3; --muted: #a39b8f; --card: #26231f; --border: #3a352f;
+    --accent: #e0774d; --ok: #6cc28d; --ok-bg: #1f3327; --bad: #f08a80; --bad-bg: #3a2220; --warn-bg: #3a321c;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font); line-height: 1.5;
+  min-height: 100dvh;
+  /* Platz für Notch / Home-Indikator auf dem iPhone */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  -webkit-tap-highlight-color: transparent;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.muted { color: var(--muted); }
+
+/* ---------- Kopfzeile ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; gap: .5rem;
+  padding: .8rem 1.1rem; background: var(--bg); border-bottom: 1px solid var(--border);
+}
+.brand { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.35rem; flex: 1; }
+.back { background: none; border: 0; font-size: 2rem; line-height: 1; width: 2rem; margin-left: -.4rem; }
+.offline-badge { font-size: .75rem; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: .1rem .55rem; }
+
+.app { width: min(640px, 100%); margin: 0 auto; padding: 1.2rem 1.1rem 3rem; }
+h2 { font-family: var(--serif); font-weight: 400; font-size: 1.7rem; line-height: 1.2; margin-bottom: .3rem; }
+.section-title { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 1.6rem 0 .6rem; }
+
+/* ---------- Themenliste ---------- */
+.topics { display: grid; gap: .75rem; margin-top: 1rem; }
+.topic {
+  display: block; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+}
+.topic:active { transform: scale(.99); }
+.topic h3 { font-size: 1.1rem; }
+.topic p { color: var(--muted); font-size: .9rem; }
+.bar { height: 6px; background: var(--border); border-radius: 99px; margin-top: .75rem; overflow: hidden; }
+.bar > span { display: block; height: 100%; background: var(--ok); border-radius: 99px; }
+.topic .stat { font-size: .78rem; color: var(--muted); margin-top: .35rem; }
+
+/* ---------- Regel-Seite ---------- */
+.rule { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.1rem; }
+.rule p + p { margin-top: .6rem; }
+.rule em, .q em { font-family: var(--serif); font-style: italic; font-size: 1.05em; }
+.table-wrap { overflow-x: auto; margin-top: .9rem; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; padding: .4rem .55rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th { color: var(--muted); font-weight: 500; font-size: .8rem; }
+td:not(:first-child) { font-family: var(--serif); font-style: italic; }
+
+/* ---------- Knöpfe ---------- */
+.btn {
+  display: block; width: 100%; text-align: center; border: 0; border-radius: var(--radius);
+  background: var(--accent); color: var(--accent-fg); font-weight: 600; padding: .95rem 1rem; margin-top: 1.4rem;
+}
+.btn.secondary { background: transparent; color: var(--fg); border: 1px solid var(--border); margin-top: .6rem; }
+.btn:disabled { opacity: .45; }
+
+/* ---------- Übung ---------- */
+.progress-line { display: flex; justify-content: space-between; font-size: .85rem; color: var(--muted); }
+.progress-line + .bar { margin: .4rem 0 1.4rem; }
+.bar.accent > span { background: var(--accent); }
+.q { font-size: 1.35rem; line-height: 1.35; margin-bottom: .3rem; }
+.hint { color: var(--muted); font-size: .95rem; margin-bottom: 1rem; }
+.task-type { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: .5rem; }
+
+.options { display: grid; gap: .6rem; margin-top: 1rem; }
+.option {
+  text-align: left; background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius);
+  padding: .85rem 1rem; font-family: var(--serif); font-size: 1.15rem;
+}
+.option.ok { border-color: var(--ok); background: var(--ok-bg); }
+.option.bad { border-color: var(--bad); background: var(--bad-bg); }
+
+/* font-size 16px+ verhindert, dass das iPhone beim Tippen hineinzoomt */
+input.answer {
+  width: 100%; font: inherit; font-size: 1.2rem; font-family: var(--serif);
+  padding: .8rem 1rem; border-radius: var(--radius); border: 1.5px solid var(--border);
+  background: var(--card); color: var(--fg); outline: none;
+}
+input.answer:focus { border-color: var(--accent); }
+input.answer.ok { border-color: var(--ok); background: var(--ok-bg); }
+input.answer.bad { border-color: var(--bad); background: var(--bad-bg); }
+
+.conj { display: grid; grid-template-columns: auto 1fr; gap: .5rem .8rem; align-items: center; margin-top: .8rem; }
+.conj label { color: var(--muted); font-size: .95rem; min-width: 4.2rem; }
+.conj input.answer { font-size: 1.05rem; padding: .6rem .8rem; }
+
+/* Akzentleiste */
+.accents { display: flex; gap: .4rem; margin-top: .7rem; flex-wrap: wrap; }
+.accents button {
+  min-width: 2.6rem; padding: .45rem .6rem; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--card); font-family: var(--serif); font-size: 1.1rem;
+}
+
+.feedback { margin-top: 1rem; border-radius: var(--radius); padding: .8rem 1rem; font-size: .95rem; }
+.feedback.ok { background: var(--ok-bg); color: var(--ok); }
+.feedback.bad { background: var(--bad-bg); color: var(--bad); }
+.feedback.warn { background: var(--warn-bg); }
+.feedback .sol { font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--fg); }
+.feedback .why { color: var(--fg); margin-top: .25rem; }
+
+/* Ergebnis */
+.result { text-align: center; padding-top: 1.5rem; }
+.result .big { font-family: var(--serif); font-size: 3.4rem; line-height: 1; }
+.result p { color: var(--muted); margin-top: .5rem; }
+
+/* ---------- Update-Hinweis ---------- */
+.update {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 20;
+  display: flex; align-items: center; gap: .8rem;
+  background: var(--fg); color: var(--bg); padding: .6rem .6rem .6rem 1rem; border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.2); font-size: .9rem; white-space: nowrap;
+}
+.update button { background: var(--accent); color: var(--accent-fg); border: 0; border-radius: 999px; padding: .4rem .9rem; font-weight: 600; }
+[hidden] { display: none !important; }
+
+.install-tip { margin-top: 2rem; font-size: .85rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 1rem; }
